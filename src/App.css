@@ -1,0 +1,21 @@
+* {
+  margin: 0;
+}
+:root{
+  --border-color:#0000001A;
+  --font-color:#717182;
+  --font-heading-color:#0A0A0A;
+}
+.inter-v1 {
+  font-family: "Inter", sans-serif;
+  font-optical-sizing: auto;
+
+  font-style: normal;
+}
+.tooltip-icon {
+  margin-left: 6px;
+  cursor: help;
+  font-size: 18px;
+  color: #3b82f6;
+
+}
