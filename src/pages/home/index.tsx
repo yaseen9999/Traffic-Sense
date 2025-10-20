@@ -22,6 +22,7 @@ import { SpeedDetection } from "../../api/speedDetection";
 import toast, { Toaster } from "react-hot-toast";
 import { Tooltip } from "react-tooltip";
 import "react-tooltip/dist/react-tooltip.css";
+import { BsInfoCircle } from "react-icons/bs";
 
 const Home = () => {
   const [selectedItem, setSelectedItem] = useState({
@@ -461,7 +462,7 @@ const Home = () => {
       if (Number(inputs.conf) < 0 || Number(inputs.conf) > 1)
         return notifyError("Confidence value must be between 0.0 and 1.0.");
       if (Number(inputs.max_speed) < 0 || Number(inputs.max_speed) > 300)
-        return notifyError("Confidence value must be between 0 and 300");
+        return notifyError("Max Speed must be between 0 and 300");
     }
 
     try {
@@ -642,18 +643,21 @@ const Home = () => {
             <div className="inter-v1 home-content-description">
               {selectedItem.description}
             </div>
-            {selectedItem.name !== "In/Out Count" && file && !showLottie && (
-              <div
-                style={{
-                  color: "green",
-                  fontFamily: "Inter",
-                  fontSize: "14px",
-                }}
-              >
-                Note : Please select the area in order like (top left ,top right
-                ,bottom right ,bottom left )
-              </div>
-            )}
+            {selectedItem.name !== "In/Out Count" &&
+              selectedItem.name !== "Number Plate" &&
+              file &&
+              !showLottie && (
+                <div
+                  style={{
+                    color: "green",
+                    fontFamily: "Inter",
+                    fontSize: "14px",
+                  }}
+                >
+                  Note : Please select the area in order like (top left ,top
+                  right ,bottom right ,bottom left )
+                </div>
+              )}
 
             {selectedItem.name == "In/Out Count" && file && !showLottie && (
               <div
@@ -663,7 +667,7 @@ const Home = () => {
                   fontSize: "14px",
                 }}
               >
-                Note : Please select the area in order like (left and right)
+                Note : Please select in order (left and right) to draw a line
               </div>
             )}
 
@@ -681,7 +685,7 @@ const Home = () => {
                 <label>
                   Width
                   <span data-tooltip-id="widthTip" className="tooltip-icon">
-                    🛈
+                    <BsInfoCircle />
                   </span>
                 </label>
                 <input
@@ -703,7 +707,7 @@ const Home = () => {
                 <label>
                   Height
                   <span data-tooltip-id="heightTip" className="tooltip-icon">
-                    🛈
+                    <BsInfoCircle />
                   </span>
                 </label>
                 <input
@@ -725,7 +729,7 @@ const Home = () => {
                 <label>
                   Max Speed (0–300)
                   <span data-tooltip-id="speedTip" className="tooltip-icon">
-                    🛈
+                    <BsInfoCircle />
                   </span>
                 </label>
                 <input
@@ -748,7 +752,7 @@ const Home = () => {
                 <label>
                   Confidence (0.0–1.0)
                   <span data-tooltip-id="confTip" className="tooltip-icon">
-                    🛈
+                    <BsInfoCircle />
                   </span>
                 </label>
                 <input
@@ -920,7 +924,7 @@ const Home = () => {
                                   data-tooltip-id="dirTip"
                                   className="tooltip-icon"
                                 >
-                                  🛈
+                                  <BsInfoCircle />
                                 </span>
                               </label>
                               <select
@@ -948,7 +952,7 @@ const Home = () => {
                                 data-tooltip-id="modeTip"
                                 className="tooltip-icon"
                               >
-                                🛈
+                                <BsInfoCircle />
                               </span>
                               <label className="radio-option">
                                 <input
@@ -998,6 +1002,9 @@ const Home = () => {
                           onClick={(e) => {
                             e.stopPropagation();
                             setPoints([]);
+                            if (videoRef.current) {
+                              videoRef.current.controls = false;
+                            }
                           }}
                           style={{
                             border: "none",
@@ -1049,9 +1056,21 @@ const Home = () => {
                         <div className="inter-v1 drag-drop-title">
                           Drop your file here or browse
                         </div>
-                        <div className="inter-v1 drag-drop-description">
-                          Supports images (JPG, PNG) and videos (MP4, AVI)
-                        </div>
+                        {!selectedItem.name
+                          .toLowerCase()
+                          .includes("number plate") && (
+                          <div className="inter-v1 drag-drop-description">
+                            Supports videos in MP4 only
+                          </div>
+                        )}
+                        {selectedItem.name
+                          .toLowerCase()
+                          .includes("number plate") && (
+                          <div className="inter-v1 drag-drop-description">
+                            Supports images and videos in MP4 only
+                          </div>
+                        )}
+
                         {error && (
                           <div
                             className="inter-v1 error-message"

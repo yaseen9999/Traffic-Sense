@@ -110,7 +110,16 @@
   align-items: center;
   gap: 8px;
   border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15); /* subtle depth */
+  cursor: pointer; /* clickable feel */
+  transition: all 0.2s ease-in-out; /* smooth hover */
 }
+
+.drag-drop-btns-wrapper:hover {
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  transform: translateY(-2px);
+}
+
 .drag-drop-btns-wrapper img {
   height: 20px;
 }
@@ -284,11 +293,11 @@
 
 .direction-select-container select {
   width: 100%;
-  background-color: #1f2937; /* gray-800 */
+  background-color:#3488f7; /* gray-800 */
   color: #f9fafb; /* gray-50 */
 
   border-radius: 8px;
-  padding: 10px 12px;
+  padding: 8px 10px;
   font-size: 14px;
   font-family: "Inter", sans-serif;
   outline: none;
